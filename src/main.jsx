@@ -7,6 +7,7 @@ import App from './App';
 import './styles/tokens.css';
 import './styles/global.css';
 import './styles/listing.css';
+import './styles/bag.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
