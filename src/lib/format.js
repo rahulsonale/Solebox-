@@ -1,4 +1,4 @@
-// en-IN puts commas in Indian places: 1299 -> 1,299 and 1249900 -> 12,49,900
+
 export const formatINR = (amount) =>
     `₹${Number(amount).toLocaleString('en-IN')}`;
 
