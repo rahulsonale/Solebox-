@@ -1,26 +1,14 @@
-import { useState } from 'react';
 import { formatINR, discountPercent } from '../lib/format';
+import ProductImage from './ProductImage';
 
 export default function ProductCard({ product, onAdd }) {
-    const [imgFailed, setImgFailed] = useState(false);
     const off = discountPercent(product.price, product.mrp);
     const fullName = `${product.brand} ${product.name}`;
 
     return (
         <article className="card">
             <div className="card__media" style={{ background: product.tone }}>
-                {imgFailed ? (
-                    <span className="card__fallback" role="img" aria-label={fullName}>
-                        {product.brand}
-                    </span>
-                ) : (
-                    <img
-                        src={product.image}
-                        alt={fullName}
-                        loading="lazy"
-                        onError={() => setImgFailed(true)}
-                    />
-                )}
+                <ProductImage product={product} />
                 <span className="card__sku">{product.sku}</span>
                 <span className="card__off">{off}% OFF</span>
             </div>
