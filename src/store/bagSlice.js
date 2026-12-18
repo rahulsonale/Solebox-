@@ -64,12 +64,22 @@ const bagSlice = createSlice({
         clearBag() {
             return initialState;
         },
+        restoreItem(state, { payload: { item, index } }) {
+            const existing = state.items.find((i) => i.lineId === item.lineId);
+            if (existing) {
+
+                existing.quantity = Math.min(existing.quantity + item.quantity, MAX_QTY);
+                return;
+            }
+            state.items.splice(Math.min(index, state.items.length), 0, item);
+        },
     },
 });
 
 export const {
     addItem,
     removeItem,
+    restoreItem,
     setQuantity,
     changeVariant,
     applyCoupon,
