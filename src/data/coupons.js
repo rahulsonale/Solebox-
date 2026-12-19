@@ -1,3 +1,12 @@
+const pad = (n) => String(n).padStart(2, '0');
+
+
+const daysFromNow = (n) => {
+    const d = new Date();
+    d.setDate(d.getDate() + n);
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+};
+
 export const coupons = [
     {
         code: 'FIRST200',
@@ -6,7 +15,7 @@ export const coupons = [
         type: 'flat',
         value: 200,
         minOrder: 1500,
-        expiry: '2027-03-31',
+        expiry: daysFromNow(90),
     },
     {
         code: 'SOLE15',
@@ -16,7 +25,7 @@ export const coupons = [
         value: 15,
         maxDiscount: 300,
         minOrder: 2000,
-        expiry: '2027-02-28',
+        expiry: daysFromNow(45),
     },
     {
         code: 'BIGBOX500',
@@ -25,7 +34,7 @@ export const coupons = [
         type: 'flat',
         value: 500,
         minOrder: 4000,
-        expiry: '2027-06-30',
+        expiry: daysFromNow(180),
     },
     {
         code: 'RUN10',
@@ -35,7 +44,7 @@ export const coupons = [
         value: 10,
         maxDiscount: 250,
         minOrder: 999,
-        expiry: '2027-01-31',
+        expiry: daysFromNow(30),
     },
     {
         code: 'PAIR25',
@@ -45,7 +54,7 @@ export const coupons = [
         value: 25,
         maxDiscount: 800,
         minOrder: 6000,
-        expiry: '2027-12-31',
+        expiry: daysFromNow(365),
     },
     {
         code: 'DIWALI26',

@@ -23,7 +23,8 @@ store.subscribe(() => {
     try {
         const { bag, order } = store.getState();
         localStorage.setItem(STORAGE_KEY, JSON.stringify({ bag, order }));
-    } catch {
-
+    } catch (error) {
+        // Storage full or blocked: the app still works, it just won't persist
+        console.warn('Could not save bag to localStorage', error);
     }
 });

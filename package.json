@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "audit": "node scripts/audit-totals.js",
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",

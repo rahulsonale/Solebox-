@@ -29,10 +29,16 @@ export default function Bag() {
 
   const handleRemove = (line) => {
     const index = lines.findIndex((l) => l.lineId === line.lineId);
-    // Keep only what the store holds (no product/price/mrp) so it can be restored as-is
-    const { product, price, mrp, ...item } = line;
+    // Keep only what the store holds, so it can be restored as-is
+    const item = {
+      lineId: line.lineId,
+      productId: line.productId,
+      size: line.size,
+      color: line.color,
+      quantity: line.quantity,
+    };
     dispatch(removeItem(line.lineId));
-    setUndo({ item, index, name: product.name });
+    setUndo({ item, index, name: line.product.name });
   };
 
   const handleUndo = () => {
