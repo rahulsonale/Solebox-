@@ -10,6 +10,7 @@ import './styles/listing.css';
 import './styles/bag.css';
 import './styles/coupons.css';
 import './styles/checkout.css';
+import './styles/success.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
