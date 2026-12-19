@@ -4,7 +4,7 @@ export default function Footer() {
     return (
         <footer className="footer">
             <span>
-                Made with <span role="img" aria-label="love">❤️</span> by {AUTHOR}
+                Made by {AUTHOR}
             </span>
         </footer>
     );
