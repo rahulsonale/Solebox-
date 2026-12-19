@@ -6,13 +6,14 @@ export function getCouponStatus(coupon, subtotal, now = new Date()) {
 
     const endOfExpiry = new Date(`${coupon.expiry}T23:59:59`);
     if (now > endOfExpiry) {
-        return { available: false, reason: 'This coupon has expired' };
+        return { available: false, reason: 'This coupon has expired', kind: 'expired' };
     }
     if (subtotal < coupon.minOrder) {
         const gap = coupon.minOrder - subtotal;
         return {
             available: false,
             reason: `Add ₹${gap.toLocaleString('en-IN')} more to unlock`,
+            kind: 'min_order',
         };
     }
     return { available: true, reason: null };

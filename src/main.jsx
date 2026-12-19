@@ -8,6 +8,8 @@ import './styles/tokens.css';
 import './styles/global.css';
 import './styles/listing.css';
 import './styles/bag.css';
+import './styles/coupons.css';
+import './styles/checkout.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
